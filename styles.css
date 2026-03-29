@@ -1,0 +1,128 @@
+:root {
+  --bg-top: #f4ecd8;
+  --bg-bottom: #d5e8f2;
+  --panel: rgba(252, 250, 245, 0.88);
+  --ink: #1f2a38;
+  --muted: #536271;
+  --accent: #1769aa;
+  --accent-strong: #0f4e85;
+  --grid: rgba(31, 42, 56, 0.15);
+  --shadow: 0 20px 50px rgba(15, 34, 54, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.75), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.35), transparent 38%),
+    linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.chart-shell {
+  width: min(1100px, 100%);
+  background: var(--panel);
+  border: 1px solid rgba(31, 42, 56, 0.08);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1rem 1rem;
+  animation: rise 700ms ease-out both;
+}
+
+#title {
+  margin: 0;
+  text-align: center;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin: 0.35rem 0 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#chart {
+  display: block;
+  margin: 0 auto;
+}
+
+.bar {
+  fill: var(--accent);
+  transition: fill 140ms ease, transform 140ms ease;
+}
+
+.bar:hover {
+  fill: var(--accent-strong);
+}
+
+#x-axis path,
+#y-axis path,
+#x-axis line,
+#y-axis line {
+  stroke: var(--grid);
+}
+
+#x-axis text,
+#y-axis text {
+  fill: var(--ink);
+  font-size: 0.8rem;
+}
+
+#tooltip {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: rgba(20, 31, 43, 0.95);
+  color: #f8fbff;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+  transition: opacity 120ms ease;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .chart-shell {
+    padding: 1.2rem 0.5rem 0.8rem;
+    border-radius: 14px;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    padding: 0 0.8rem;
+  }
+}
